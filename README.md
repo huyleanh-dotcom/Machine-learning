@@ -2,8 +2,6 @@
 
 Bài tập lớn môn Học máy. GVHD: Nguyễn Đức Dũng. Sinh viên: Lê Anh Huy (2411184), lớp TN01.
 
-> Dự án phục vụ học tập, không dùng để chẩn đoán và chưa được kiểm định lâm sàng.
-
 ## 1. Định hướng đề tài
 
 Phân loại khối u vú là **ác tính** (+1) hay **lành tính** (-1) từ 30 đặc trưng số của nhân tế bào, dùng bộ dữ liệu Wisconsin Diagnostic Breast Cancer (569 mẫu: 212 ác tính, 357 lành tính).
