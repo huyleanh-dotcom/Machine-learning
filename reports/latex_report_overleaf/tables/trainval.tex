@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\small
+\caption{Kết quả trên tập train và validation}\label{tab:trainval}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\rowcolor{headbg} \textbf{Mô hình} & \textbf{F1 train} & \textbf{Precision val} & \textbf{Recall val} & \textbf{F1 val} & \textbf{AUC val} \\ \hline
+SVM Linear & 0.9617 & 1.0000 & 0.8750 & 0.9333 & 0.9976 \\ \hline
+SVM Polynomial & 0.9863 & 1.0000 & 0.9062 & 0.9508 & 0.9947 \\ \hline
+SVM RBF & 0.9686 & 1.0000 & 0.8750 & 0.9333 & 0.9965 \\ \hline
+Logistic Regression & 0.9828 & 1.0000 & 0.9062 & 0.9508 & 0.9965 \\ \hline
+KNN & 1.0000 & 0.9667 & 0.9062 & 0.9355 & 0.9791 \\ \hline
+Random Forest & 0.9863 & 1.0000 & 0.8750 & 0.9333 & 0.9929 \\ \hline
+\end{tabular}}
+\end{table}

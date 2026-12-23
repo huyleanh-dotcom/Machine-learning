@@ -1,0 +1,10 @@
+\begin{table}[H]\centering\small
+\caption{E5: So sánh không gian gốc và PCA-2D}\label{tab:pca}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\rowcolor{headbg} \textbf{Kernel} & \textbf{F1 test (30 đặc trưng)} & \textbf{F1 test (PCA-2D)} & \textbf{AUC (30)} & \textbf{AUC (PCA-2D)} & \textbf{SV (PCA-2D)} \\ \hline
+SVM Linear & 0.9333 & 0.9333 & 1.0000 & 1.0000 & 57 \\ \hline
+SVM Polynomial & 0.9677 & 0.9333 & 1.0000 & 1.0000 & 59 \\ \hline
+SVM RBF & 0.9333 & 0.9333 & 1.0000 & 1.0000 & 75 \\ \hline
+\end{tabular}}
+\end{table}

@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\small
+\caption{Chi phí tính toán (trung vị 30 lần đo)}\label{tab:cost}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|c|c|c|c|}\hline
+\rowcolor{headbg} \textbf{Mô hình} & \textbf{Train (ms)} & \textbf{Suy luận ($\mu$s/mẫu)} & \textbf{Kích thước (KB)} & \textbf{Số SV} \\ \hline
+SVM Linear & 4.2 & 15.9 & 27.3 & 96 \\ \hline
+SVM Polynomial & 4.0 & 14.0 & 12.8 & 39 \\ \hline
+SVM RBF & 4.4 & 19.3 & 26.5 & 93 \\ \hline
+Logistic Regression & 5.6 & 14.7 & 2.6 & -- \\ \hline
+KNN & 2.8 & 19.8 & 98.7 & -- \\ \hline
+Random Forest & 607.3 & 321.0 & 715.1 & -- \\ \hline
+\end{tabular}}
+\end{table}

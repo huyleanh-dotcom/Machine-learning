@@ -1,0 +1,36 @@
+{
+  "linear": {
+    "n_support": 96,
+    "n_support_benign": 50,
+    "n_support_malignant": 46,
+    "n_alpha_at_C": 88,
+    "sum_alpha_y": 2.7755575615628914e-17,
+    "max_alpha": 0.01,
+    "sum_slack": 45.99387717341212,
+    "margin_violations": 87,
+    "max_reconstruction_error": 3.552713678800501e-15,
+    "margin_width": 2.962225458018448
+  },
+  "polynomial": {
+    "n_support": 39,
+    "n_support_benign": 19,
+    "n_support_malignant": 20,
+    "n_alpha_at_C": 18,
+    "sum_alpha_y": 0.0,
+    "max_alpha": 10.0,
+    "sum_slack": 12.6507972369423,
+    "margin_violations": 18,
+    "max_reconstruction_error": 7.460698725481052e-14
+  },
+  "rbf": {
+    "n_support": 93,
+    "n_support_benign": 48,
+    "n_support_malignant": 45,
+    "n_alpha_at_C": 70,
+    "sum_alpha_y": 2.220446049250313e-16,
+    "max_alpha": 1.0,
+    "sum_slack": 36.768757544687645,
+    "margin_violations": 70,
+    "max_reconstruction_error": 2.19824158875781e-14
+  }
+}

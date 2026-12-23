@@ -1,0 +1,1 @@
+{"model": "polynomial", "params": "{\"C\": 10, \"coef0\": 1.0, \"degree\": 3, \"gamma\": 0.01}"}

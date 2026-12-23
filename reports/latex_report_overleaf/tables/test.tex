@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\small
+\caption{E6: Kết quả trên tập test (86 mẫu, lớp dương là Malignant)}\label{tab:test}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}\hline
+\rowcolor{headbg} \textbf{Mô hình} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{AUC} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN} \\ \hline
+SVM Linear & 0.9535 & 1.0000 & 0.8750 & 0.9333 & 1.0000 & 28 & 54 & 0 & 4 \\ \hline
+SVM Polynomial & 0.9767 & 1.0000 & 0.9375 & 0.9677 & 1.0000 & 30 & 54 & 0 & 2 \\ \hline
+SVM RBF & 0.9535 & 1.0000 & 0.8750 & 0.9333 & 1.0000 & 28 & 54 & 0 & 4 \\ \hline
+Logistic Regression & 0.9767 & 0.9688 & 0.9688 & 0.9688 & 0.9988 & 31 & 53 & 1 & 1 \\ \hline
+KNN & 0.9651 & 1.0000 & 0.9062 & 0.9508 & 0.9994 & 29 & 54 & 0 & 3 \\ \hline
+Random Forest & 0.9767 & 1.0000 & 0.9375 & 0.9677 & 0.9983 & 30 & 54 & 0 & 2 \\ \hline
+\end{tabular}}
+\end{table}

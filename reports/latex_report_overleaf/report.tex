@@ -1,0 +1,254 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,graphicx,float,array,colortbl,xcolor,listings,enumitem,tikz,fancyhdr,titlesec,caption,setspace}
+\usepackage[a4paper,left=2.3cm,right=2.3cm,top=2.8cm,bottom=2.3cm,headheight=34pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{calc,positioning}
+\definecolor{navy}{HTML}{0A2F8F}\definecolor{headbg}{HTML}{EEF2FB}
+\graphicspath{{figures/}{./}}
+\renewcommand{\contentsname}{MỤC LỤC}\renewcommand{\figurename}{Hình}\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}\renewcommand{\lstlistingname}{Đoạn mã}
+\captionsetup{labelfont=bf}
+\onehalfspacing\setlength{\emergencystretch}{3em}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\numberwithin{figure}{section}\numberwithin{table}{section}
+\AtBeginDocument{\numberwithin{lstlisting}{section}}
+\titleformat{\section}{\LARGE\bfseries}{\thesection.}{0.6em}{}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{headbg},numbers=left,numberstyle=\tiny\color{gray},
+ frame=tb,rulecolor=\color{navy},breaklines=true,keywordstyle=\color{navy}\bfseries,commentstyle=\color{gray}\itshape,
+ columns=fullflexible,keepspaces=true,captionpos=t,xleftmargin=1.5em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\raisebox{-0.3\height}{\includegraphics[height=26pt]{logo}}\hspace{6pt}\footnotesize\ttfamily\shortstack[l]{Trường Đại học Bách khoa -- Đại học Quốc gia TP.HCM\\Khoa Khoa học và Kỹ thuật Máy tính}}
+\rhead{\footnotesize GVHD: Nguyễn Đức Dũng}
+\lfoot{\footnotesize Báo cáo BTL Học máy \ \thepage}\rfoot{\footnotesize Nhóm TN01}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcommand{\fig}[3][\linewidth]{\begin{figure}[H]\centering\includegraphics[width=#1]{#2}\caption{#3}\end{figure}}
+\newcommand{\tab}[1]{\input{tables/#1.tex}}
+\begin{document}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[navy,line width=3pt] ($(current page.north west)+(1.4,-1.4)$) rectangle ($(current page.south east)+(-1.4,1.4)$);
+\draw ($(current page.north west)+(1.1,-1.7)$) rectangle ($(current page.south east)+(-1.1,1.7)$);
+\draw ($(current page.north west)+(1.7,-1.1)$) rectangle ($(current page.south east)+(-1.7,1.1)$);
+\end{tikzpicture}
+\centering\bfseries
+ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\TRƯỜNG ĐẠI HỌC BÁCH KHOA\\KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\\
+\mdseries $\cdots\cdots\cdots\ \star\ \cdots\cdots\cdots$\par\vspace{1cm}
+\includegraphics[width=4cm]{logo}\par\vspace{1cm}
+{\LARGE\bfseries BÁO CÁO BÀI TẬP LỚN}\par
+{\large\bfseries MÔN: HỌC MÁY (MACHINE LEARNING)}\par\vspace{0.5cm}
+{\bfseries ĐỀ TÀI:}\par
+{\Large\bfseries\color{navy} PHÂN LOẠI UNG THƯ VÚ\\BẰNG SUPPORT VECTOR MACHINE}\par\vfill
+\begin{tabular}{ll}
+\textbf{Giảng viên hướng dẫn:} & Nguyễn Đức Dũng\\
+\textbf{Lớp:} & TN01
+\end{tabular}\par\vfill
+{\bfseries\itshape TP. Hồ Chí Minh, tháng 12 năm 2026}\par\vspace{0.5cm}
+\end{titlepage}
+
+\section*{THÔNG TIN THÀNH VIÊN VÀ MÃ NGUỒN DỰ ÁN}
+\textbf{1. Thành viên thực hiện}\par
+\begin{tabular}{|c|p{5cm}|p{4cm}|}\hline
+\rowcolor{headbg}\textbf{STT}&\textbf{Họ và tên}&\textbf{MSSV}\\ \hline
+1&Lê Anh Huy&2411184\\ \hline
+\end{tabular}\par
+\textbf{2. Mã nguồn dự án}\par
+\begin{tabular}{|l|l|}\hline
+\rowcolor{headbg}\textbf{Hạng mục}&\textbf{Thông tin}\\ \hline
+Link GitHub dự án&\url{https://github.com/huyleanh-dotcom/Machine-learning.git}\\ \hline
+Nhánh / Tag nộp bài&main / v1.0\\ \hline
+\end{tabular}
+\newpage\tableofcontents\newpage
+
+\section{Giới thiệu dự án}
+\subsection{Tổng quan}
+Dự án xây dựng hệ thống phân loại khối u vú \textbf{ác tính} (Malignant) hay \textbf{lành tính} (Benign) từ 30 đặc trưng số của nhân tế bào, trích từ ảnh chọc hút kim nhỏ (FNA). Thuật toán chính là Support Vector Machine (SVM) với ba kernel Linear, Polynomial và RBF. Đây là bài tập học thuật, \textbf{không} phải công cụ chẩn đoán và chưa được kiểm định lâm sàng.
+
+Trong y khoa, hai loại lỗi có chi phí khác nhau: bỏ sót ca ác tính (False Negative) thường nghiêm trọng hơn báo động nhầm (False Positive). Vì vậy chỉ số tối ưu chính là F1 của lớp ác tính, kèm Recall, Precision và ROC-AUC. Chỉ Accuracy là không đủ: mô hình luôn đoán ``lành tính'' đã đạt 357/569 = 62{,}7\% nhưng Recall ác tính bằng 0.
+\subsection{Các chức năng của hệ thống}
+\begin{itemize}[nosep]
+\item Kiểm toán dữ liệu, phân tích khám phá, tiền xử lý chống rò rỉ.
+\item Huấn luyện và tinh chỉnh 3 cấu hình SVM và 3 mô hình đối chứng.
+\item Đánh giá, phân tích lỗi, trực quan hóa PCA và ranh giới quyết định.
+\item Demo dòng lệnh, kiểm thử tự động, tái lập kết quả bằng script.
+\end{itemize}
+\subsection{Sơ đồ khối hệ thống}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=4.5mm,b/.style={draw=navy,rounded corners,fill=headbg,minimum width=9cm,minimum height=7mm,font=\small},>=stealth]
+\node[b](a){Bộ dữ liệu WDBC (data/raw/data.csv)};
+\node[b,below=of a](b){Kiểm toán dữ liệu, loại cột id và cột rỗng};
+\node[b,below=of b](c){Chia phân tầng Train 70\% / Validation 15\% / Test 15\%};
+\node[b,below=of c](d){Pipeline: StandardScaler $\rightarrow$ SVM / baseline};
+\node[b,below=of d](e){GridSearchCV, Stratified 5-fold (chỉ trên Train)};
+\node[b,below=of e](f){Chọn mô hình theo F1 trên Validation};
+\node[b,below=of f](g){Đánh giá trên Test, phân tích lỗi, PCA, demo};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g}\draw[->,navy](\x)--(\y);
+\end{tikzpicture}\caption{Pipeline của hệ thống}\end{figure}
+
+\section{Thiết kế dự án và cơ sở toán học}
+\subsection{Phát biểu bài toán}
+Cho $D=\{(x_i,y_i)\}_{i=1}^{N}$, $x_i\in\mathbb{R}^{30}$, $y_i\in\{-1,+1\}$, quy ước Malignant $=+1$, Benign $=-1$ (nhãn gốc \texttt{M}/\texttt{B}). Mô hình học $f(x)=\mathrm{sign}(w^\top\phi(x)+b)$.
+\subsection{Siêu phẳng và lề cực đại (hard margin)}
+Siêu phẳng $w^\top x+b=0$ chia không gian thành hai nửa; hai biên lề là $w^\top x+b=\pm1$. Khoảng cách từ $x$ đến siêu phẳng là $|w^\top x+b|/\|w\|$, nên độ rộng lề là $M=2/\|w\|$. Cực đại $M$ tương đương
+\[\min_{w,b}\ \tfrac12\|w\|^2\quad\text{với}\quad y_i(w^\top x_i+b)\ge1,\ i=1,\dots,N.\]
+Bài toán chỉ có nghiệm khi dữ liệu tách được tuyến tính. Các điểm nằm đúng trên biên lề là \textbf{vector hỗ trợ}.
+\subsection{Soft margin và tham số C}
+Dữ liệu thực có chồng lấn và nhiễu, nên thêm biến bù $\xi_i$:
+\[\min_{w,b,\xi}\ \tfrac12\|w\|^2+C\sum_{i=1}^N\xi_i\quad\text{với}\quad y_i(w^\top\phi(x_i)+b)\ge1-\xi_i,\ \ \xi_i\ge0.\]
+Tại tối ưu $\xi_i=\max(0,1-y_if(x_i))$ (hinge loss), với $f$ ở đây là điểm số trước khi lấy dấu. $\xi_i=0$: đúng và ngoài lề; $0<\xi_i\le1$: trong lề; $\xi_i>1$: sai lớp. $C$ nhỏ cho lề rộng, chấp nhận vi phạm; $C$ lớn phạt vi phạm mạnh, dễ overfit.
+\subsection{Bài toán đối ngẫu}
+Lagrangian với $\alpha_i,\mu_i\ge0$:
+\[L=\tfrac12\|w\|^2+C\sum\xi_i-\sum\alpha_i\big[y_i(w^\top\phi(x_i)+b)-1+\xi_i\big]-\sum\mu_i\xi_i.\]
+Đạo hàm theo $w,b,\xi_i$ bằng 0 cho: $w=\sum\alpha_iy_i\phi(x_i)$, $\sum\alpha_iy_i=0$, $C=\alpha_i+\mu_i$. Thay lại được
+\[\max_\alpha\ \sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_jy_iy_jK(x_i,x_j),\quad 0\le\alpha_i\le C,\ \ \sum_i\alpha_iy_i=0.\]
+Điều kiện KKT: $\alpha_i=0$ (ngoài lề, không ảnh hưởng mô hình); $0<\alpha_i<C$ (nằm trên lề, dùng để tính $b$); $\alpha_i=C$ (trong lề hoặc sai lớp).
+\subsection{Kernel trick và ba kernel}
+Đối ngẫu chỉ cần tích vô hướng, nên thay $\phi(x_i)^\top\phi(x_j)$ bằng $K(x_i,x_j)$ mà không phải tính $\phi$ tường minh:
+\[f(x)=\mathrm{sign}\Big(\sum_{i\in SV}\alpha_iy_iK(x_i,x)+b\Big).\]
+\begin{itemize}[nosep]
+\item Linear: $K=x^\top z$. Ranh giới là siêu phẳng, làm mốc so sánh.
+\item Polynomial: $K=(\gamma x^\top z+r)^d$. Mô hình hóa tương tác giữa các đặc trưng đến bậc $d$.
+\item RBF: $K=\exp(-\gamma\|x-z\|^2)$. Độ tương đồng cục bộ; $\gamma$ lớn thì mỗi vector hỗ trợ chỉ ảnh hưởng vùng rất nhỏ.
+\end{itemize}
+Ba kernel khác nhau vì giả định về hình dạng ranh giới khác nhau: toàn cục tuyến tính, toàn cục đa thức, hoặc cục bộ theo khoảng cách.
+\subsection{Giao thức thực nghiệm}
+Seed cố định 42. Tham số được tinh chỉnh bằng Stratified 5-fold trên Train theo F1 ác tính. Quy tắc chọn SVM cuối được cố định trong mã trước khi đánh giá Test: F1 Validation cao nhất, nếu hòa thì F1 CV, rồi số vector hỗ trợ ít hơn. Các mô hình được giữ nguyên bản fit trên Train. Mọi mô hình dùng cùng cách chia và cùng định nghĩa lớp dương.
+\begin{table}[H]\centering\small\caption{Không gian tìm kiếm}
+\begin{tabular}{|l|p{11cm}|}\hline\rowcolor{headbg}\textbf{Mô hình}&\textbf{Giá trị}\\ \hline
+Linear&$C\in\{0.01,0.1,1,10,100\}$\\ \hline
+Polynomial&$C\in\{0.1,1,10,100\}$, $d\in\{2,3,4\}$, $\gamma\in\{\text{scale},0.01,0.1\}$, $r\in\{0,1\}$\\ \hline
+RBF&$C\in\{0.1,1,10,100\}$, $\gamma\in\{\text{scale},0.001,0.01,0.1,1\}$\\ \hline
+Logistic Regression&$C\in\{0.01,0.1,1,10,100\}$\\ \hline
+KNN&$k\in\{3,5,7,9,11,15\}$, trọng số uniform/distance\\ \hline
+Random Forest&số cây $\{100,300\}$, độ sâu $\{\text{None},5,10\}$, lá tối thiểu $\{1,3\}$\\ \hline
+\end{tabular}\end{table}
+
+\section{Hiện thực dự án}
+\subsection{Bộ dữ liệu và kiểm toán}
+Dữ liệu là Wisconsin Diagnostic Breast Cancer ở định dạng Kaggle \path{uciml/breast-cancer-wisconsin-data}. Tệp được lấy từ một bản sao công khai trên GitHub (\path{gscdit/Breast-Cancer-Detection}), không tải trực tiếp từ Kaggle; toàn bộ 569$\times$30 giá trị và nhãn đã được đối chiếu khớp với bản đi kèm scikit-learn (kiểm thử \path{test_matches_sklearn_copy}).
+\begin{table}[H]\centering\small\caption{Kết quả kiểm toán}
+\begin{tabular}{|l|p{7cm}|}\hline\rowcolor{headbg}\textbf{Mục}&\textbf{Kết quả}\\ \hline
+Kích thước gốc&569 dòng, 33 cột (id, diagnosis, 30 đặc trưng, 1 cột rỗng)\\ \hline
+Lớp&212 Malignant (37{,}3\%), 357 Benign (62{,}7\%)\\ \hline
+Kiểu dữ liệu&30 đặc trưng số thực\\ \hline
+Giá trị thiếu / âm / vô hạn&0 (cột \texttt{Unnamed: 32} rỗng hoàn toàn, đã loại)\\ \hline
+ID trùng / dòng đặc trưng trùng&0 / 0\\ \hline
+Giá trị bằng 0&78 giá trị ở 13 mẫu (các đặc trưng concavity); giữ nguyên\\ \hline
+Cặp đặc trưng $|r|>0.9$&21 cặp\\ \hline
+Chia tập&Train 398 (148 M), Validation 85 (32 M), Test 86 (32 M)\\ \hline
+\end{tabular}\end{table}
+Mười đại lượng gốc (radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry, fractal dimension), mỗi đại lượng có \texttt{mean}, \texttt{se}, \texttt{worst}. Miền giá trị từng cột nằm ở \texttt{docs/feature\_dictionary.md}.
+\subsection{Phân tích khám phá (chỉ trên tập Train)}
+\fig[0.55\linewidth]{class_distribution}{Phân bố lớp}
+\fig{feature_distributions}{Phân bố 10 đặc trưng trung bình theo lớp}
+\fig[0.8\linewidth]{correlation}{Ma trận tương quan 30 đặc trưng}
+Tương quan mạnh nhất với nhãn ác tính: \texttt{perimeter\_worst} (0{,}78), \texttt{concave points\_worst} (0{,}78), \texttt{radius\_worst} (0{,}78). Trung vị \texttt{radius\_mean} là 17{,}3 ở lớp ác tính so với 12{,}2 ở lớp lành tính. Radius, perimeter và area gần như trùng thông tin ($r$ đến 0{,}998). Dự án quyết định \textbf{không} chọn lọc đặc trưng: SVM có điều chuẩn, số chiều chỉ 30, và đặc tả yêu cầu thí nghiệm chính dùng đủ 30 đặc trưng.
+\subsection{Tiền xử lý và huấn luyện}
+$z=(x-\mu)/\sigma$ với $\mu,\sigma$ chỉ ước lượng trên phần train. Đặt scaler trong \texttt{Pipeline} để mỗi fold tự fit riêng.
+\lstinputlisting[language=Python,caption={src/preprocessing/transform.py}]{code/transform.py}
+\lstinputlisting[language=Python,caption={src/models/hyperparameter\_tuning.py}]{code/hyperparameter_tuning.py}
+\subsection{Kiểm chứng toán học và vector hỗ trợ}
+Hàm quyết định được dựng lại bằng tay từ $\alpha_iy_i$, vector hỗ trợ và $b$; sai lệch so với scikit-learn dưới $10^{-12}$, và $\sum\alpha_iy_i\approx0$.
+\begin{table}[H]\centering\small\caption{Phân tích nghiệm đối ngẫu trên tập Train}
+\begin{tabular}{|l|c|c|c|}\hline\rowcolor{headbg}\textbf{Đại lượng}&\textbf{Linear}&\textbf{Polynomial}&\textbf{RBF}\\ \hline
+Số vector hỗ trợ (B/M)&96 (50/46)&39 (19/20)&93 (48/45)\\ \hline
+Số $\alpha_i=C$&88&18&70\\ \hline
+$\sum\xi_i$&45{,}99&12{,}65&36{,}77\\ \hline
+Số mẫu vi phạm lề&87&18&70\\ \hline
+Độ rộng lề $2/\|w\|$&2{,}96&--&--\\ \hline
+\end{tabular}\end{table}
+Lề trong không gian đặc trưng ẩn của các kernel khác nhau không so sánh trực tiếp được. Tổng slack cũng phụ thuộc $C$ đã chọn của từng mô hình.
+
+\section{Thực nghiệm và đánh giá}
+\subsection{E1: So sánh kernel}
+\tab{params}\tab{trainval}\tab{cost}
+Polynomial (bậc 3) được chọn vì có F1 Validation cao nhất; mô hình này cũng dùng ít vector hỗ trợ nhất. Tuy nhiên chênh lệch F1 0{,}9508 so với 0{,}9333 chỉ tương ứng \textbf{một mẫu ác tính} trong 85 mẫu, nên bằng chứng chưa mạnh. Thời gian đo phụ thuộc máy.
+\subsection{E2: Ảnh hưởng của C}
+\fig{e2_regularization}{F1 theo $C$ (các tham số khác cố định ở giá trị đã chọn)}
+$C$ quá nhỏ gây underfit (Polynomial tại $C=0.001$ và RBF tại $C\le0.01$ đoán toàn bộ là lành tính, F1 = 0). $C$ lớn đẩy F1 train lên gần 1 trong khi F1 CV giảm nhẹ, khoảng cách tổng quát hóa tăng tới khoảng 0{,}06. Với Linear, lề giảm từ 6{,}30 ($C=0.001$) xuống 0{,}07 ($C=1000$) và số vector hỗ trợ từ 202 xuống 24.
+\subsection{E3: Độ nhạy theo $\gamma$ và bậc đa thức}
+\fig{e3_sensitivity}{F1 CV tốt nhất theo cặp tham số}
+\fig{e3_gamma_boundaries}{Ảnh hưởng của $\gamma$ (RBF, $C=1$, PCA-2D)}
+\fig{e3_degree_boundaries}{Ảnh hưởng của bậc $d$ ($C=1$, $r=1$, PCA-2D)}
+Với 30 đặc trưng, $\gamma=1$ làm kernel gần như chỉ ``thấy'' chính điểm đó, F1 CV gần 0. Trên mặt phẳng 2D, $\gamma$ lớn tạo các đảo nhỏ quanh từng điểm, dấu hiệu overfit. Bậc đa thức ảnh hưởng ít hơn khi $C$ được chọn phù hợp.
+\subsection{E4: Độ ổn định cross-validation}
+\tab{folds}
+\subsection{E5: PCA hai chiều}
+PC1 giải thích 43{,}7\% và PC2 19{,}2\% phương sai (tổng 62{,}9\%); cần 10 thành phần để đạt 95\%.
+\fig{pca_projection}{Phép chiếu PCA và phương sai tích lũy}
+\fig{e5_pca2d_boundaries}{Ranh giới của các mô hình \textbf{huấn luyện riêng} trong PCA-2D; vòng tròn là vector hỗ trợ}
+\tab{pca}
+PCA-2D bỏ khoảng 37\% phương sai. F1 CV giảm từ khoảng 0{,}96 xuống 0{,}92, và F1 Validation cũng thấp hơn. Trên Test, PCA-2D chỉ thấp hơn ở Polynomial (0{,}9333 so với 0{,}9677) và bằng ở Linear, RBF; AUC bằng 1{,}0 ngay cả trong 2D cho thấy cách chia Test này khá dễ, nên không được hiểu là giảm chiều không mất thông tin. Các đường cong trên chỉ thuộc mô hình 2D, \textbf{không} phải ranh giới của mô hình 30 đặc trưng.
+\subsection{E6: So sánh với baseline trên tập Test}
+\tab{test}
+\fig{confusion_svm}{Ma trận nhầm lẫn của ba SVM}
+\fig{confusion_baselines}{Ma trận nhầm lẫn của baseline}
+\fig[0.75\linewidth]{roc_curves}{Đường ROC (phóng to góc trên trái; ba đường SVM trùng nhau)}
+SVM Polynomial đạt F1 0{,}9677, bằng Random Forest và thấp hơn không đáng kể so với Logistic Regression (0{,}9688, Recall cao hơn). \textbf{Không thể kết luận SVM vượt trội.} AUC = 1{,}0 của ba SVM nghĩa là trên 86 mẫu này mọi ca ác tính có điểm cao hơn mọi ca lành tính, nhưng ngưỡng mặc định 0 vẫn bỏ sót vài ca. Đây là kết quả trên tập nhỏ, không phải bằng chứng mô hình hoàn hảo. Ngưỡng không được chỉnh theo Test.
+\subsection{E7: Phân tích lỗi}
+\tab{errors}
+Ba SVM chỉ mắc False Negative. Mẫu 879523 bị cả ba SVM và nhiều baseline đoán sai; điểm quyết định của SVM ở các ca này âm và phần lớn gần 0, tức nằm gần ranh giới. Trong bối cảnh sàng lọc, có thể hạ ngưỡng hoặc dùng \texttt{class\_weight} để tăng Recall, nhưng phải chọn trên Validation.
+\subsection{Kiểm tra bổ sung: nhiều cách chia dữ liệu}
+\tab{stability}
+Giữ nguyên tham số đã chọn, chia lại 30 lần. Chênh lệch giữa các mô hình nhỏ hơn độ lệch chuẩn. Do tham số được chọn từ một cách chia, các số này có thể hơi lạc quan và không dùng để chọn mô hình.
+
+\section{Tổng kết}
+\subsection{Kết quả đạt được}
+\begin{table}[H]\centering\small\caption{Đối chiếu tiêu chí nghiệm thu}
+\begin{tabular}{|c|p{9.5cm}|c|}\hline\rowcolor{headbg}\textbf{STT}&\textbf{Yêu cầu}&\textbf{Mức độ}\\ \hline
+1&Pipeline chạy end-to-end trên WDBC&Hoàn thành\\ \hline
+2&Tài liệu cấu trúc dữ liệu, đặc trưng, ánh xạ nhãn&Hoàn thành\\ \hline
+3&Tiền xử lý không rò rỉ&Hoàn thành\\ \hline
+4&SVM Linear, Polynomial, RBF&Hoàn thành\\ \hline
+5&Giải thích lề cực đại, soft margin, kernel&Hoàn thành\\ \hline
+6&Tinh chỉnh tham số và Stratified CV&Hoàn thành\\ \hline
+7&Đánh giá trên tập Test độc lập&Hoàn thành\\ \hline
+8&Confusion matrix, Recall, Precision, F1, ROC-AUC&Hoàn thành\\ \hline
+9&PCA và ranh giới quyết định&Hoàn thành\\ \hline
+10&Ít nhất 3 baseline&Hoàn thành\\ \hline
+11&Tái lập được thiết lập và kết quả&Hoàn thành\\ \hline
+12&Hạn chế và phân tích lỗi&Hoàn thành\\ \hline
+\end{tabular}\end{table}
+\subsection{Hạn chế và hướng phát triển}
+\begin{itemize}[nosep]
+\item Dữ liệu nhỏ (569 mẫu), một nguồn; chưa kiểm định ngoài nên chưa biết khả năng tổng quát hóa.
+\item Đầu vào là đặc trưng đã trích sẵn, không xử lý ảnh.
+\item Điểm quyết định không phải xác suất; chưa hiệu chuẩn (Platt scaling).
+\item Hướng phát triển: nested CV, chỉnh trọng số lớp, chọn ngưỡng trên Validation, chọn lọc đặc trưng, kiểm định trên bộ dữ liệu khác.
+\end{itemize}
+\textbf{Chi phí tính toán.} Huấn luyện kernel SVM tăng khoảng từ $O(N^2)$ đến $O(N^3)$ theo số mẫu; suy luận tỉ lệ với số vector hỗ trợ. Với $N=398$ chi phí không đáng kể.
+
+\section{Hướng dẫn sử dụng mã nguồn}
+\subsection{Cấu trúc thư mục}
+\begin{lstlisting}[numbers=none]
+svm-breast-cancer-classification/
+|-- configs/     # YAML: du lieu, chia tap, luoi tham so
+|-- data/        # raw/data.csv, processed/split_manifest.csv
+|-- notebooks/   # 01..06 (da chay san)
+|-- src/         # data, preprocessing, models, visualization, evaluation, demo
+|-- scripts/     # prepare_data, train_models, run_experiments, evaluate
+|-- tests/       # pytest
+|-- artifacts/   # models, figures, results
+|-- reports/     # bao cao LaTeX/PDF
+`-- docs/
+\end{lstlisting}
+\subsection{Cài đặt và chạy}
+\begin{lstlisting}[language=bash,numbers=none]
+pip install -r requirements.txt
+python scripts/prepare_data.py
+python scripts/train_models.py
+python scripts/run_experiments.py
+python scripts/evaluate.py
+python -m pytest -q
+python -m src.demo.app scenarios
+\end{lstlisting}
+Môi trường đã chạy: Python 3.12.3, NumPy 2.5.4, pandas 3.0.6, scikit-learn 1.9.1, Matplotlib 3.11.2.
+\subsection{Demo}
+Các chế độ: \texttt{explore}, \texttt{compare}, \texttt{evaluate}, \texttt{pca}, \texttt{predict}, \texttt{inspect}, \texttt{scenarios}. Trên Test, ca A (dòng 162, ác tính) và ca B (dòng 60, lành tính) được cả ba kernel đoán đúng; ca C (dòng 205) là False Negative ở cả ba.
+
+\begin{thebibliography}{9}
+\bibitem{uci} Wolberg, W., Mangasarian, O., Street, N., Street, W. \emph{Breast Cancer Wisconsin (Diagnostic)}. UCI Machine Learning Repository. \url{https://doi.org/10.24432/C5DW2B}
+\bibitem{kaggle} UCI Machine Learning. \emph{Breast Cancer Wisconsin (Diagnostic) Data Set}, Kaggle. \url{https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data}
+\bibitem{cv} Cortes, C., Vapnik, V. (1995). Support-vector networks. \emph{Machine Learning}, 20, 273--297.
+\bibitem{sk} Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. \emph{JMLR}, 12, 2825--2830.
+\end{thebibliography}
+\end{document}

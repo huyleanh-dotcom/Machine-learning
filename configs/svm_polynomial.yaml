@@ -1,0 +1,6 @@
+kernel: poly
+grid:
+  C: [0.1, 1, 10, 100]
+  degree: [2, 3, 4]
+  gamma: [scale, 0.01, 0.1]
+  coef0: [0.0, 1.0]

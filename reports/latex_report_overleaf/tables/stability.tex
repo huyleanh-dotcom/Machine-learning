@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\small
+\caption{Độ ổn định qua 30 cách chia dữ liệu khác nhau}\label{tab:stability}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{headbg} \textbf{Mô hình} & \textbf{F1 (TB $\pm$ std)} & \textbf{Recall (TB $\pm$ std)} \\ \hline
+Logistic Regression & 0.9588 $\pm$ 0.0202 & 0.9385 $\pm$ 0.0353 \\ \hline
+SVM Polynomial & 0.9560 $\pm$ 0.0218 & 0.9323 $\pm$ 0.0349 \\ \hline
+SVM RBF & 0.9481 $\pm$ 0.0239 & 0.9125 $\pm$ 0.0437 \\ \hline
+SVM Linear & 0.9456 $\pm$ 0.0245 & 0.9052 $\pm$ 0.0446 \\ \hline
+KNN & 0.9418 $\pm$ 0.0309 & 0.9146 $\pm$ 0.0471 \\ \hline
+Random Forest & 0.9318 $\pm$ 0.0330 & 0.9198 $\pm$ 0.0469 \\ \hline
+\end{tabular}}
+\end{table}

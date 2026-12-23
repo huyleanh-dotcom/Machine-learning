@@ -1,0 +1,6 @@
+cv_folds: 5
+scoring: f1            # F1 cua lop ac tinh (+1)
+baselines:
+  logistic_regression: {C: [0.01, 0.1, 1, 10, 100]}
+  knn: {n_neighbors: [3, 5, 7, 9, 11, 15], weights: [uniform, distance]}
+  random_forest: {n_estimators: [100, 300], max_depth: [null, 5, 10], min_samples_leaf: [1, 3]}

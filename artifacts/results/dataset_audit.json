@@ -1,0 +1,38 @@
+{
+  "raw_shape": [
+    569,
+    33
+  ],
+  "n_samples": 569,
+  "n_features": 30,
+  "malignant": 212,
+  "benign": 357,
+  "missing_in_features": 0,
+  "empty_columns_dropped": [
+    "Unnamed: 32"
+  ],
+  "duplicate_ids": 0,
+  "duplicate_feature_rows": 0,
+  "negative_values": 0,
+  "infinite_values": 0,
+  "zero_values": 78,
+  "rows_with_zero": 13,
+  "pairs_abs_corr_gt_0.9": 21,
+  "splits": {
+    "train": {
+      "n": 398,
+      "malignant": 148,
+      "benign": 250
+    },
+    "validation": {
+      "n": 85,
+      "malignant": 32,
+      "benign": 53
+    },
+    "test": {
+      "n": 86,
+      "malignant": 32,
+      "benign": 54
+    }
+  }
+}

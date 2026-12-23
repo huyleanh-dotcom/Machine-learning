@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\small
+\caption{Tham số tốt nhất theo GridSearchCV (5-fold, chỉ trên tập train)}\label{tab:params}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{headbg} \textbf{Mô hình} & \textbf{Tham số được chọn} & \textbf{F1 CV (TB $\pm$ std)} \\ \hline
+SVM Linear & C=0.01 & 0.9608 $\pm$ 0.0223 \\ \hline
+SVM Polynomial & C=10, coef0=1.0, degree=3, gamma=0.01 & 0.9657 $\pm$ 0.0189 \\ \hline
+SVM RBF & C=1, gamma=0.01 & 0.9646 $\pm$ 0.0209 \\ \hline
+Logistic Regression & C=1 & 0.9757 $\pm$ 0.0088 \\ \hline
+KNN & n\_neighbors=9, weights=distance & 0.9568 $\pm$ 0.0370 \\ \hline
+Random Forest & max\_depth=5, min\_samples\_leaf=1, n\_estimators=300 & 0.9293 $\pm$ 0.0465 \\ \hline
+\end{tabular}}
+\end{table}
