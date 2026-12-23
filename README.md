@@ -40,7 +40,7 @@ Phân loại khối u vú là **ác tính** (+1) hay **lành tính** (-1) từ 3
 | 3 | Cơ sở toán học SVM | Xong |
 | 4 | Thử kernel và tinh chỉnh tham số | Xong |
 | 5 | PCA và so sánh baseline | Xong |
-| 6 | Đánh giá, demo, báo cáo | Còn slide thuyết trình |
+
 
 ## 5. Kết quả chính (tập test, 86 mẫu)
 
